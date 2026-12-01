@@ -81,45 +81,5 @@ async function main() {
   }
 }
 
-// --- RADIO LOGIC ---
-
-async function getWberPlaying() {
-  try {
-      const response = await fetch('https://widgets.spinitron.com/widget/now-playing?callback=_spinitron02549218178983923171994730400&station=wber&num=1&time=0&nolinks=1');
-      const text = await response.text();
-      const match = text.match(/_spinitron02549218178983923171994730400\("([\s\S]*)"\)/);
-      if (!match) return;
-      
-      const cleanHtml = match[1].replace(/\\n/g, '').replace(/\\"/g, '"').replace(/\\t/g, '').replace(/\\/g, '');
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(cleanHtml, 'text/html');
-      const song = doc.querySelector('.songpart b');
-      const artist = doc.querySelector('.artistpart b');
-
-      if (song && artist) {
-          document.getElementById('current-song').textContent = `${song.textContent} by ${artist.textContent}`;
-      }
-  } catch (e) { console.error('WBER fail'); }
-}
-
-async function getFm4Playing() {
-  try {
-    const response = await fetch(`https://audioapi.orf.at/fm4/json/current/broadcast/onair?_=${Date.now()}`);
-    const data = await response.json();
-    if (data.item) {
-      document.getElementById('current-song').textContent = `${data.item.title} by ${data.item.interpreter}`;
-    }
-  } catch (e) { console.error('FM4 fail'); }
-}
-
-// Show what's on: the station playing on the page, else WBER. Every 60 s.
-let currentStation = 'WBER';
-function refreshSong() {
-  return currentStation === 'FM4' ? getFm4Playing() : getWberPlaying();
-}
-
-// --- 3. RUN EVERYTHING ---
+// --- RUN ---
 main();
-refreshSong();
-setInterval(refreshSong, 60000);
-getWberPlaying();
