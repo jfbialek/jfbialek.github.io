@@ -106,6 +106,7 @@ document.addEventListener('keydown', (event) => {
 
 function handleRadioClick(stationName, audioUrl) {
     console.log(`Clicked ${stationName} - playing stream`);
+    if (typeof currentStation !== 'undefined') { currentStation = stationName; refreshSong(); }
 
     let audioElement = document.getElementById('wber-audio');
     let container = document.getElementById('wber-audio-container');
