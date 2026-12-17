@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <title>Bialekoogle</title>
+    <link href="style.css?v=3" rel="stylesheet" type="text/css" />
+    <link rel="icon" type="image/x-icon" href="images/b-fav.jpg">
+</head>
+
+<body>
+    <div class="data-bar">
+        <span class="data-item">
+            <img src="images/map-pin.svg" alt="Location Icon">
+            <span id="location">--</span>
+        </span>
+        <span class="data-item">
+            <img src="images/thermometer.svg" alt="Temperature Icon">
+            <span id="temperature">--°C</span>
+        </span>
+        <span class="data-item">
+            <img src="images/droplet.svg" alt="Humidity Icon">
+            <span id="humidity">--%</span>
+        </span>
+        <span class="data-item">
+            <img src="images/wind.svg" alt="Wind Speed Icon">
+            <span id="wind-speed">-- km/h</span>
+        </span>
+        <span class="data-item">
+            <img src="images/sunrise.svg" alt="Sunrise Icon">
+            <span id="sunrise">--:--</span>
+        </span>
+        <span class="data-item">
+            <img src="images/sunset.svg" alt="Sunset Icon">
+            <span id="sunset">--:--</span>
+        </span>
+    </div>
+    <img alt="Bialekoogle - Search like a Bialek" class="banner" src="images/bialekoogle.png">
+    <p>
+        <input id="input" type="text" size="55" autofocus>
+    </p>
+    <div class="iconCont">
+        <div class="icon">
+            <img onclick="search(0)" src="images/ddg.png">
+            <img onclick="search(1)" src="images/google.png">
+            <img onclick="search(7)" src="images/wiktionary.png">
+            <img onclick="search(2)" src="images/wikipedia.png">
+            <img onclick="search(3)" src="images/map.png">
+            <img onclick="search(4)" src="images/translate.png">
+            <img onclick="search(5)" src="images/yt.png">
+            <p>
+            <img class="brand-tile" onclick="search(6)" src="images/dispatch.png" alt="The Bialek Dispatch" title="The Bialek Dispatch">
+            <img class="brand-tile" onclick="search(14)" src="images/bialekflix.svg" alt="Bialekflix" title="Bialekflix">
+            <img class="brand-tile" onclick="search(8)" src="images/budget.svg?v=4" alt="The Bialek Budget" title="The Bialek Budget">
+            <img onclick="search(9)" src="images/storygraph.png">
+            <img class="flight-tile" onclick="search(10)" src="images/fr24.png">
+            <img class="brand-tile" onclick="search(15)" src="images/ccc.svg?v=4" alt="Clear Channel Cove" title="Clear Channel Cove">
+            <img class="brand-tile" onclick="search(11)" src="images/bialek-ai.svg" alt="Bialek AI" title="Bialek AI">
+            <p>
+            <img onclick="search(13)" src="images/libby.png">
+            <img class="brand-tile" onclick="search(12)" src="images/jotwell.png" alt="Jotwell Notes" title="Jotwell Notes">
+            <img onclick="search(16)" src="images/geocache.png">
+            <img onclick="search(17)" src="images/wordle.png">
+            <img onclick="search(18)" src="images/wsj.png">
+            <img id="radio-combo" src="images/FM4WBER.png" style="cursor: pointer;">
+            <img onclick="search(20)" src="images/economist.png">
+        </div>
+    </div>
+    <script type="text/javascript" src="script.js?v=9"></script>
+    <script type="text/javascript" src="data.js?v=4"></script>
+</body>
+</html>
